@@ -1,0 +1,529 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap");
+
+/* =========================
+   1. Variables
+========================= */
+
+:root {
+  --color-dark-blue: #48556a;
+  --color-desaturated-blue: #6d7f97;
+  --color-grey-blue: #9eafc2;
+  --color-background: #ecf2f8;
+  --color-white: #ffffff;
+
+  --font-primary: "Manrope", sans-serif;
+
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --card-radius: 10px;
+}
+
+/* =========================
+   2. Reset
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 74px 24px;
+
+  display: grid;
+  place-items: center;
+
+  background-color: var(--color-background);
+  font-family: var(--font-primary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================
+   3. Article card
+   Mobile par défaut
+========================= */
+
+.article-preview-component {
+  width: 100%;
+  max-width: 327px;
+
+  background-color: var(--color-white);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+
+  box-shadow:
+    0 40px 40px -10px
+    rgba(201, 213, 225, 0.5);
+}
+
+/* =========================
+   4. Article image
+========================= */
+
+.drawers {
+  width: 100%;
+  height: 200px;
+
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* =========================
+   5. Article content
+========================= */
+
+.article-preview-component > h1 {
+  margin: 36px 32px 12px;
+
+  color: var(--color-dark-blue);
+
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+.article-preview-component > p {
+  margin: 0 32px 20px;
+
+  color: var(--color-desaturated-blue);
+
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.538;
+  letter-spacing: 0.12px;
+}
+
+/* =========================
+   6. Author section
+========================= */
+
+.social-section {
+  position: relative;
+
+  height: 72px;
+  background-color: var(--color-white);
+}
+
+.author {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 72px;
+  padding-inline: 32px;
+
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+  margin-right: 16px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info h2 {
+  margin: 0;
+
+  color: var(--color-dark-blue);
+
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.538;
+  letter-spacing: 0.12px;
+}
+
+.author-info p {
+  margin: 0;
+
+  color: var(--color-grey-blue);
+
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.538;
+  letter-spacing: 0.12px;
+}
+
+/* =========================
+   7. Share button
+========================= */
+
+.share {
+  position: relative;
+  z-index: 3;
+
+  margin-left: auto;
+}
+
+.share button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background-color: var(--color-background);
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.share button img {
+  width: 15px;
+  height: 13px;
+
+  transition: filter 180ms ease;
+}
+
+.share button:hover {
+  transform: translateY(-1px);
+}
+
+.share button:focus-visible {
+  outline: 2px solid var(--color-dark-blue);
+  outline-offset: 3px;
+}
+
+/* =========================
+   8. Social links
+   Cachés par défaut
+========================= */
+
+.social-links {
+  position: absolute;
+  z-index: 1;
+
+  top: 0;
+  right: 80px;
+  bottom: 0;
+  left: 32px;
+
+  display: none;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-links::before {
+  content: "SHARE";
+
+  margin-right: 5px;
+
+  color: var(--color-grey-blue);
+
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  letter-spacing: 5px;
+}
+
+.social-links a {
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  line-height: 0;
+
+  transition: transform 180ms ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-2px);
+}
+
+.social-links a:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+.social-links img {
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
+}
+
+/* =========================
+   9. Active state mobile
+========================= */
+
+.social-section.active {
+  height: 64px;
+  background-color: var(--color-dark-blue);
+}
+
+.social-section.active .author {
+  height: 64px;
+}
+
+.social-section.active .avatar,
+.social-section.active .author-info {
+  visibility: hidden;
+}
+
+.social-section.active .social-links {
+  display: flex;
+}
+
+.social-section.active .share button {
+  background-color: var(--color-desaturated-blue);
+}
+
+.social-section.active .share button img {
+  filter: brightness(0) invert(1);
+}
+
+/* =========================
+   10. Very small screens
+========================= */
+
+@media (max-width: 350px) {
+  body {
+    padding-inline: 16px;
+  }
+
+  .article-preview-component > h1,
+  .article-preview-component > p {
+    margin-right: 24px;
+    margin-left: 24px;
+  }
+
+  .author {
+    padding-inline: 24px;
+  }
+
+  .social-links {
+    left: 24px;
+    gap: 12px;
+  }
+
+  .social-links::before {
+    margin-right: 2px;
+    letter-spacing: 4px;
+  }
+}
+
+/* =========================
+   11. Desktop layout
+========================= */
+
+@media (min-width: 48rem) {
+  body {
+    padding: 24px;
+  }
+
+  .article-preview-component {
+    max-width: 730px;
+    height: 280px;
+
+    display: grid;
+    grid-template-columns: 285px minmax(0, 445px);
+    grid-template-rows: auto auto 1fr;
+
+    /*
+      Le menu de partage doit pouvoir sortir
+      des limites de la carte sur desktop.
+    */
+    overflow: visible;
+  }
+
+  /* Image à gauche */
+
+  .drawers {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    width: 285px;
+    height: 280px;
+
+    object-position: left center;
+
+    border-radius:
+      var(--card-radius)
+      0
+      0
+      var(--card-radius);
+  }
+
+  /* Titre */
+
+  .article-preview-component > h1 {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 32px 40px 12px;
+
+    font-size: 1.25rem;
+    line-height: 1.4;
+    letter-spacing: 0.25px;
+  }
+
+  /* Description */
+
+  .article-preview-component > p {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 0 40px;
+
+    font-size: 0.8125rem;
+    line-height: 1.538;
+    letter-spacing: 0.12px;
+  }
+
+  /* Author section */
+
+  .social-section {
+    grid-column: 2;
+    grid-row: 3;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    border-radius:
+      0
+      0
+      var(--card-radius)
+      0;
+  }
+
+  .author {
+    width: 100%;
+    height: 100%;
+    padding: 0 40px 8px;
+  }
+
+  /*
+    Sur desktop, l'état actif ne remplace pas
+    la section de l'auteur.
+  */
+
+  .social-section.active {
+    height: 100%;
+    background-color: var(--color-white);
+  }
+
+  .social-section.active .author {
+    height: 100%;
+  }
+
+  .social-section.active .avatar,
+  .social-section.active .author-info {
+    visibility: visible;
+  }
+
+  /* Popup desktop */
+
+  .social-section.active .social-links {
+    top: auto;
+    right: 0;
+    bottom: 96px;
+    left: auto;
+
+    width: 248px;
+    height: 55px;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    background-color: var(--color-dark-blue);
+    border-radius: 10px;
+
+    box-shadow:
+      0 10px 10px
+      rgba(201, 213, 225, 0.5);
+  }
+
+  /*
+    Triangle placé sous le popup.
+    Sur tablette, il reste aligné au bouton.
+  */
+
+  .social-section.active .social-links::after {
+    content: "";
+
+    position: absolute;
+    right: 44px;
+    bottom: -12px;
+
+    width: 0;
+    height: 0;
+
+    border-right: 12px solid transparent;
+    border-left: 12px solid transparent;
+    border-top: 12px solid var(--color-dark-blue);
+  }
+}
+
+/* =========================
+   12. Large desktop
+   Position exacte du design
+========================= */
+
+@media (min-width: 56.25rem) {
+  .social-section.active .social-links {
+    right: -68px;
+  }
+
+  .social-section.active .social-links::after {
+    right: auto;
+    left: 50%;
+
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================
+   13. Reduced motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .share button,
+  .share button img,
+  .social-links a {
+    transition: none;
+  }
+}
